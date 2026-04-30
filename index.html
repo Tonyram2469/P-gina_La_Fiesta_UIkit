@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Fiesta - Celebra la Vida!</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/css/uikit.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #EEEDE8;   /* Fondo 60% */
+            --secondary: #98E5F5; /* Estructura 30% */
+            --tertiary: #FB5899;  /* Acentos 10% */
+            --white: #ffffff;
+            --dark: #333333;
+        }
+
+        body { font-family: 'Poppins', sans-serif; background-color: var(--primary); color: var(--dark); }
+        h1, h2, h3, .uk-navbar-nav > li > a { font-family: 'Montserrat', sans-serif; }
+
+        .uk-navbar-container:not(.uk-navbar-transparent) { background: var(--secondary); }
+        .uk-button-primary { background-color: var(--tertiary); border-radius: 500px; transition: 0.3s; color: white; border: none; }
+        .uk-button-primary:hover { background-color: #e04a85; transform: translateY(-2px); }
+        
+        .uk-card-default { border-radius: 15px; overflow: hidden; transition: 0.3s; }
+        .view { display: none; min-height: 80vh; padding: 40px 0; }
+        .view.active { display: block; animation: uk-animation-fade 0.5s; }
+
+        .logo-img { height: 80px; transition: 0.3s; transform: scale(1.4); transform-origin: left; }
+        
+        .payment-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--tertiary);
+        }
+
+        /* Estilo para iconos de contacto */
+        .contact-icon { color: var(--tertiary); margin-right: 15px; }
+    </style>
+</head>
+<body>
+
+<div uk-sticky="sel-target: .uk-navbar-container; cls-active: uk-navbar-sticky">
+    <nav class="uk-navbar-container" uk-navbar>
+        <div class="uk-navbar-left uk-margin-large-left">
+            <a class="uk-navbar-item uk-logo" href="javascript:void(0)" onclick="showView('home')">
+                <img src="Imagenes/Logos/Logopng.png" class="logo-img" alt="La Fiesta">
+            </a>
+        </div>
+        <div class="uk-navbar-right uk-margin-large-right">
+            <ul class="uk-navbar-nav">
+                <li><a href="javascript:void(0)" onclick="showView('home')">Inicio</a></li>
+                <li><a href="javascript:void(0)" onclick="showView('gallery')">Galería</a></li>
+                <li><a href="javascript:void(0)" onclick="showView('renta')">Renta</a></li>
+                <li><a href="javascript:void(0)" onclick="showView('contacto')">Contacto</a></li>
+                <li><a href="javascript:void(0)" onclick="showView('account')">Cuenta</a></li>
+                <li>
+                    <a href="javascript:void(0)" onclick="showView('cart')">
+                        <span uk-icon="cart"></span>
+                        <span class="uk-badge uk-margin-small-left" id="cart-count" style="background: var(--tertiary)">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</div>
+
+<main class="uk-container uk-container-xlarge">
+
+    <div id="home" class="view active">
+        <div class="uk-position-relative uk-visible-toggle uk-light" tabindex="-1" uk-slideshow="animation: push; autoplay: true">
+            <ul class="uk-slideshow-items" style="border-radius: 20px;">
+                <li><img src="Imagenes/Decoraciones/Baby-Showers/bs1.jpg" uk-cover><div class="uk-position-center uk-text-center"><h1 class="uk-heading-medium">Celebra con Estilo</h1></div></li>
+                <li><img src="Imagenes/Decoraciones/Infantiles/inf1.jpg" uk-cover><div class="uk-position-center uk-text-center"><h1 class="uk-heading-medium">Momentos Inolvidables</h1></div></li>
+            </ul>
+            <a class="uk-position-center-left uk-hidden-hover" href uk-slidenav-previous uk-slideshow-item="previous"></a>
+            <a class="uk-position-center-right uk-hidden-hover" href uk-slidenav-next uk-slideshow-item="next"></a>
+        </div>
+        <div class="uk-grid-match uk-child-width-1-3@m uk-margin-large-top" uk-grid>
+            <div onclick="showView('renta')"><div class="uk-card uk-card-default uk-card-body uk-text-center" style="background:var(--tertiary); color:white; cursor:pointer"><img src="Imagenes/Articulos-Renta/rnt1.jpg" class="uk-border-rounded"><h3>Mobiliario</h3></div></div>
+            <div onclick="showView('gallery')"><div class="uk-card uk-card-default uk-card-body uk-text-center" style="background:var(--tertiary); color:white; cursor:pointer"><img src="Imagenes/Decoraciones/Baby-Showers/bs4.jpg" class="uk-border-rounded"><h3>Decoración</h3></div></div>
+            <div onclick="showView('gallery')"><div class="uk-card uk-card-default uk-card-body uk-text-center" style="background:var(--tertiary); color:white; cursor:pointer"><img src="Imagenes/Mesas-Postres/pos1.jpg" class="uk-border-rounded"><h3>Postres</h3></div></div>
+        </div>
+    </div>
+
+    <div id="gallery" class="view">
+        <h2 class="uk-heading-line uk-text-center"><span>Galería de Eventos</span></h2>
+        <div class="uk-grid-medium uk-child-width-1-4@m" id="event-grid" uk-grid></div>
+    </div>
+
+    <div id="event-detail" class="view">
+        <button class="uk-button uk-button-default" onclick="showView('gallery')"><span uk-icon="arrow-left"></span> Volver</button>
+        <div class="uk-section uk-section-muted uk-text-center uk-margin-top"><h1 id="detail-title"></h1></div>
+        <div class="uk-child-width-1-3@m uk-grid-small uk-margin-top" id="mosaic-content" uk-grid="masonry: true"></div>
+    </div>
+
+    <div id="renta" class="view">
+        <h2 class="uk-heading-line uk-text-center"><span>Catálogo de Renta</span></h2>
+        <div class="uk-grid-medium uk-child-width-1-4@m" id="product-grid" uk-grid></div>
+    </div>
+
+    <div id="contacto" class="view">
+        <div class="uk-container uk-container-small">
+            <h2 class="uk-heading-line uk-text-center uk-margin-large-bottom"><span>Contáctanos</span></h2>
+            
+            <div class="uk-grid-large uk-child-width-1-2@m" uk-grid>
+                <div>
+                    <div class="uk-card uk-card-default uk-card-body" style="border-left: 5px solid var(--tertiary);">
+                        <h3 class="uk-card-title">Datos de "La Fiesta"</h3>
+                        <ul class="uk-list uk-list-large">
+                            <li><span uk-icon="receiver" class="contact-icon"></span> (346) 700 0327</li>
+                            <li><span uk-icon="mail" class="contact-icon"></span> contacto@lafiestanochistlan.com</li>
+                            <li><span uk-icon="location" class="contact-icon"></span> Enrique Estrada #30, Nochistlán, Zac.</li>
+                            <li><span uk-icon="clock" class="contact-icon"></span> Lun - Sáb: 9:00 AM - 7:00 PM</li>
+                        </ul>
+                        <hr>
+                        <a href="https://wa.me/523467000327" target="_blank" class="uk-button uk-button-secondary uk-width-1-1" style="background: #25D366; border: none;">
+                            <span uk-icon="whatsapp"></span> Enviar WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="uk-card uk-card-default uk-card-body">
+                        <form class="uk-form-stacked">
+                            <div class="uk-margin">
+                                <label class="uk-form-label">Nombre Completo</label>
+                                <input class="uk-input uk-border-rounded" type="text" placeholder="Antony Ramírez">
+                            </div>
+                            <div class="uk-margin">
+                                <label class="uk-form-label">Correo Electrónico</label>
+                                <input class="uk-input uk-border-rounded" type="email" placeholder="tu@correo.com">
+                            </div>
+                            <div class="uk-margin">
+                                <label class="uk-form-label">Mensaje</label>
+                                <textarea class="uk-textarea uk-border-rounded" rows="4" placeholder="¿Cómo podemos ayudarte con tu evento?"></textarea>
+                            </div>
+                            <button type="button" class="uk-button uk-button-primary uk-width-1-1" onclick="UIkit.notification({message: '¡Mensaje enviado! Te contactaremos pronto.', status: 'success'})">
+                                Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart" class="view">
+        <div class="uk-card uk-card-default uk-card-body">
+            <h2>Tu Carrito</h2>
+            <div id="cart-items-container"></div>
+            <div class="uk-text-right uk-margin-top">
+                <h3>Total: $<span id="total-price">0.00</span></h3>
+                <button class="uk-button uk-button-primary" onclick="alert('Procesando pedido...')">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="account" class="view">
+        <div class="uk-flex uk-flex-center">
+            <div id="login-container" class="uk-card uk-card-default uk-card-body uk-width-large">
+                <h3 class="uk-text-center">Iniciar Sesión</h3>
+                <div class="uk-margin"><input class="uk-input" id="login-email" type="email" placeholder="Correo"></div>
+                <div class="uk-margin"><input class="uk-input" id="login-pass" type="password" placeholder="Contraseña"></div>
+                <div class="uk-text-small uk-text-center">
+                    <a href="javascript:void(0)" onclick="showAccSubView('recovery')">Olvidé mi contraseña</a> | 
+                    <a href="javascript:void(0)" onclick="showAccSubView('register')">Crear cuenta</a>
+                </div>
+                <button class="uk-button uk-button-primary uk-width-1-1 uk-margin-top" onclick="handleLogin()">Entrar</button>
+            </div>
+
+            <div id="register-container" style="display:none" class="uk-card uk-card-default uk-card-body uk-width-large">
+                <h3>Crear Cuenta</h3>
+                <div class="uk-margin"><input class="uk-input" id="reg-name" type="text" placeholder="Nombre Completo"></div>
+                <div class="uk-margin"><input class="uk-input" id="reg-email" type="email" placeholder="Correo"></div>
+                <div class="uk-margin"><input class="uk-input" id="reg-pass" type="password" placeholder="Contraseña"></div>
+                <button class="uk-button uk-button-primary uk-width-1-1" onclick="handleRegister()">Registrarme</button>
+                <button class="uk-button uk-button-default uk-width-1-1 uk-margin-small-top" onclick="showAccSubView('login')">Volver</button>
+            </div>
+
+            <div id="recovery-container" style="display:none" class="uk-card uk-card-default uk-card-body uk-width-large">
+                <h3>Recuperar Cuenta</h3>
+                <div class="uk-margin"><input class="uk-input" id="recov-email" type="email" placeholder="Tu Correo"></div>
+                <button class="uk-button uk-button-primary uk-width-1-1" onclick="handleRecovery()">Enviar Enlace</button>
+                <button class="uk-button uk-button-default uk-width-1-1 uk-margin-small-top" onclick="showAccSubView('login')">Volver</button>
+            </div>
+
+            <div id="dashboard-container" style="display:none" class="uk-width-1-1">
+                <div class="uk-grid-medium uk-child-width-1-2@m" uk-grid>
+                    <div>
+                        <div class="uk-card uk-card-default uk-card-body">
+                            <h3 class="uk-card-title">Mis Datos</h3>
+                            <p><strong>Nombre:</strong> <span id="info-name"></span></p>
+                            <p><strong>Correo:</strong> <span id="info-email"></span></p>
+                            <button class="uk-button uk-button-danger uk-button-small" onclick="handleLogout()">Cerrar Sesión</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="uk-card uk-card-default uk-card-body">
+                            <h3 class="uk-card-title">Métodos de Pago</h3>
+                            <div id="payment-list"></div>
+                            <button class="uk-button uk-button-primary uk-margin-top" onclick="showAccSubView('add-card')">+ Añadir Tarjeta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="add-card-container" style="display:none" class="uk-card uk-card-default uk-card-body uk-width-large">
+                <h3>Nueva Tarjeta</h3>
+                <div class="uk-margin"><input class="uk-input" id="card-holder" type="text" placeholder="Nombre en tarjeta"></div>
+                <div class="uk-margin"><input class="uk-input" id="card-num" type="text" maxlength="16" placeholder="Número"></div>
+                <div class="uk-grid-small" uk-grid>
+                    <div class="uk-width-1-2"><input class="uk-input" id="card-exp" type="text" placeholder="MM/AA"></div>
+                    <div class="uk-width-1-2"><input class="uk-input" id="card-cvv" type="password" placeholder="CVV"></div>
+                </div>
+                <button class="uk-button uk-button-primary uk-width-1-1 uk-margin-top" onclick="handleSaveCard()">Guardar</button>
+                <button class="uk-button uk-button-default uk-width-1-1 uk-margin-small-top" onclick="showAccSubView('dashboard')">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit-icons.min.js"></script>
+
+<script>
+    const products = [
+        { id: 1, name: 'Silla Tiffany', price: 25.0, img: 'Imagenes/Articulos-Renta/stif.jpg' },
+        { id: 2, name: 'Mesa Tablón', price: 80.0, img: 'Imagenes/Articulos-Renta/mt1.jpg' },
+        { id: 3, name: 'Mantel Premium', price: 45.0, img: 'Imagenes/Articulos-Renta/mnt1.webp' },
+        { id: 4, name: 'Sonotubo Decorado', price: 120.0, img: 'Imagenes/Articulos-Renta/snt1.jpg' }
+    ];
+
+    const events = [
+        { name: 'Bodas', img: 'Imagenes/Decoraciones/Bodas/bod1.jpg' },
+        { name: 'Bautizos', img: 'Imagenes/Decoraciones/Bautizos/ba1.jpg' },
+        { name: 'Infantiles', img: 'Imagenes/Decoraciones/Infantiles/inf3.jpg' },
+        { name: 'Quinceañeras', img: 'Imagenes/Decoraciones/Quinceañeras/qn1.jpg' },
+        { name: 'Graduaciones', img: 'Imagenes/Decoraciones/Graduaciones/grd1.jpg' },
+        { name: 'Despedidas', img: 'Imagenes/Decoraciones/Despedidas/sol1.jpeg' },
+        { name: 'Comuniones', img: 'Imagenes/Decoraciones/Comuniones/comu1.jpg' },
+        { name: 'Baby Showers', img: 'Imagenes/Decoraciones/Baby-showers/bs2.jpg' }
+    ];
+
+    const eventPhotos = {
+        'Bodas': ['bod1.jpg', 'bod3.jpg', 'bod4.jpg', 'bod5.jpg'],
+        'Bautizos': ['ba1.jpg', 'ba2.jpg', 'ba3.jpg', 'bau4.jpg'],
+        'Infantiles': ['inf1.jpg', 'inf2.jpg', 'inf3.jpg', 'inf4.jpg', 'inf5.jpg'],
+        'Baby Showers': ['bs1.jpg', 'bs2.jpg', 'bs3.jpg', 'bs4.jpg', 'bs5.jpg', 'bs6.JPG']
+    };
+
+    let cart = [];
+    let users = JSON.parse(localStorage.getItem('laFiestaUsers')) || [{ name: 'Admin', email: 'admin@fiesta.com', pass: '123', cards: [] }];
+    let currentUser = null;
+
+    function showView(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById(viewId);
+        if(target) {
+            target.classList.add('active');
+        }
+        window.scrollTo(0,0);
+    }
+
+    function init() {
+        const pGrid = document.getElementById('product-grid');
+        if(pGrid) {
+            products.forEach(p => {
+                pGrid.innerHTML += `<div><div class="uk-card uk-card-default"><div class="uk-card-media-top"><img src="${p.img}"></div><div class="uk-card-body"><h3>${p.name}</h3><p class="uk-text-bold">$${p.price.toFixed(2)}</p><button class="uk-button uk-button-primary uk-width-1-1" onclick="addToCart(${p.id})">Añadir</button></div></div></div>`;
+            });
+        }
+
+        const eGrid = document.getElementById('event-grid');
+        if(eGrid) {
+            events.forEach(e => {
+                eGrid.innerHTML += `<div onclick="openDetailedGallery('${e.name}')"><div class="uk-card uk-card-default uk-card-hover uk-pointer"><img src="${e.img}"><div class="uk-card-footer" style="background:var(--tertiary);color:white">${e.name}</div></div></div>`;
+            });
+        }
+    }
+
+    // CARRITO
+    function addToCart(id) {
+        const product = products.find(p => p.id === id);
+        cart.push(product);
+        UIkit.notification({message: 'Añadido: ' + product.name, status: 'success', pos: 'bottom-right'});
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        document.getElementById('cart-count').innerText = cart.length;
+        const container = document.getElementById('cart-items-container');
+        const totalEl = document.getElementById('total-price');
+        
+        if (cart.length === 0) {
+            container.innerHTML = '<p class="uk-text-center">El carrito está vacío.</p>';
+            totalEl.innerText = '0.00';
+            return;
+        }
+
+        let html = '<table class="uk-table uk-table-divider"><thead><tr><th>Producto</th><th>Precio</th><th>Acción</th></tr></thead><tbody>';
+        let total = 0;
+        cart.forEach((item, index) => {
+            total += item.price;
+            html += `<tr><td>${item.name}</td><td>$${item.price.toFixed(2)}</td><td><button class="uk-button uk-button-danger uk-button-small" onclick="removeFromCart(${index})">Eliminar</button></td></tr>`;
+        });
+        html += '</tbody></table>';
+        container.innerHTML = html;
+        totalEl.innerText = total.toFixed(2);
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+    }
+
+    // CUENTA
+    function showAccSubView(viewId) {
+        ['login', 'register', 'recovery', 'dashboard', 'add-card'].forEach(v => {
+            const el = document.getElementById(v + '-container');
+            if(el) el.style.display = 'none';
+        });
+        const target = document.getElementById(viewId + '-container');
+        if(target) target.style.display = 'block';
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-pass').value;
+        const found = users.find(u => u.email === email && u.pass === pass);
+        if (found) {
+            currentUser = found;
+            renderDashboard();
+        } else {
+            UIkit.notification({message: 'Correo o contraseña incorrectos', status: 'danger'});
+        }
+    }
+
+    function handleRegister() {
+        const name = document.getElementById('reg-name').value;
+        const email = document.getElementById('reg-email').value;
+        const pass = document.getElementById('reg-pass').value;
+        if (name && email && pass) {
+            users.push({name, email, pass, cards: []});
+            localStorage.setItem('laFiestaUsers', JSON.stringify(users));
+            UIkit.notification({message: 'Cuenta creada con éxito', status: 'success'});
+            showAccSubView('login');
+        }
+    }
+
+    function renderDashboard() {
+        showAccSubView('dashboard');
+        document.getElementById('info-name').innerText = currentUser.name;
+        document.getElementById('info-email').innerText = currentUser.email;
+        const list = document.getElementById('payment-list');
+        list.innerHTML = '';
+        if (currentUser.cards.length === 0) {
+            list.innerHTML = '<p>No hay tarjetas guardadas.</p>';
+        } else {
+            currentUser.cards.forEach((card, index) => {
+                list.innerHTML += `<div class="payment-item"><div><strong>**** ${card.lastFour}</strong><br><small>${card.holder}</small></div><button class="uk-button uk-button-text uk-text-danger" onclick="deletePayment(${index})">Eliminar</button></div>`;
+            });
+        }
+    }
+
+    function handleSaveCard() {
+        const holder = document.getElementById('card-holder').value;
+        const num = document.getElementById('card-num').value;
+        if (holder && num.length >= 15) {
+            currentUser.cards.push({holder, lastFour: num.slice(-4)});
+            localStorage.setItem('laFiestaUsers', JSON.stringify(users));
+            UIkit.notification({message: 'Tarjeta guardada', status: 'success'});
+            renderDashboard();
+        }
+    }
+
+    function deletePayment(index) {
+        if(confirm("¿Eliminar tarjeta?")) {
+            currentUser.cards.splice(index, 1);
+            localStorage.setItem('laFiestaUsers', JSON.stringify(users));
+            renderDashboard();
+        }
+    }
+
+    function handleLogout() { currentUser = null; showAccSubView('login'); }
+    function handleRecovery() { UIkit.notification({message: 'Enlace enviado a su correo', status: 'primary'}); showAccSubView('login'); }
+
+    function openDetailedGallery(eventName) {
+        document.getElementById('detail-title').innerText = eventName;
+        const mosaic = document.getElementById('mosaic-content');
+        mosaic.innerHTML = '';
+        const photos = eventPhotos[eventName] || [];
+        photos.forEach(photo => {
+            mosaic.innerHTML += `<div><img src="Imagenes/Decoraciones/${eventName}/${photo}" class="uk-border-rounded uk-box-shadow-medium"></div>`;
+        });
+        showView('event-detail');
+    }
+
+    init();
+</script>
+</body>
+</html>
